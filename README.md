@@ -11,7 +11,7 @@ Teminat, borç ve likidasyon riskinizi tek kokpitte analiz edin; ETH fiyat şokl
   <img src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" alt="Tailwind CSS 4">
   <img src="https://img.shields.io/badge/Wagmi-3.7-7C3AED?logoColor=white" alt="Wagmi 3.7">
   <img src="https://img.shields.io/badge/Viem-2.58-7C3AED?logoColor=white" alt="Viem 2.58">
-  <img src="https://img.shields.io/badge/tests-158_passing-brightgreen" alt="158 tests passing">
+  <img src="https://img.shields.io/badge/tests-167_passing-brightgreen" alt="167 tests passing">
 </p>
 
 <p align="center">
@@ -44,6 +44,7 @@ Teminat, borç ve likidasyon riskinizi tek kokpitte analiz edin; ETH fiyat şokl
 | **Strateji Optimizer** (`/optimizer`) | Hedef HF + risk bütçesi için borç geri ödeme, teminat ekleme ve kombinasyon stratejilerini maliyetle karşılaştırır |
 | **İçgörüler** (`/insights`) | Önerilen stratejinin neden seçildiğini ve alternatiflerin neden elendiğini adım adım açıklar |
 | **Cüzdan** (`/wallet`) | Viem + Wagmi ile Monad Testnet cüzdan bağlantısı, ağ doğrulaması ve sözleşme durumu |
+| **AI Risk Analizi** (`/ai`) | Gemini yorumu: senaryo etkisi, strateji karşılaştırması, risk sürücüleri ve öneriler (sayılar engine'den, yorum AI'dan) |
 
 - **Paylaşılabilir senaryolar:** Simülatör (`?drop=40`) ve optimizer (`?hf=1.5&budget=12000&maxDebt=0&tx=50`) durumu URL'de taşınır; “Bağlantıyı kopyala” butonu ile paylaşılabilir.
 - **Gerçekçi uyarılar:** Bütçe aşımı, hedefe ulaşamama ve likidasyon bölgesi asla başarı gibi gösterilmez.
@@ -135,6 +136,18 @@ Değerler resmî Monad dokümanlarından doğrulandı: <https://docs.monad.xyz/d
 
 ---
 
+## 🤖 AI Risk Analizi
+
+`/ai` ekranı, seçili fiyat şoku senaryosu ve optimizer parametreleriyle **motorun ürettiği sayıları** yapay zekâya yorumlatır — AI yeni sayı hesaplamaz, yalnızca verilen veriyi açıklar ve stratejileri karşılaştırır.
+
+- Model: **Gemini 2.5 Flash** (`GOOGLE_AI_MODEL` ile değiştirilebilir)
+- Sunucu deployment'ında çağrı `POST /api/ai-insights` üzerinden yapılır ve anahtar yalnızca sunucuda kalır
+- GitHub Pages gibi statik sürümlerde tarayıcı Gemini'yi doğrudan çağırır; anahtar build anında GitHub Secrets'tan (`NEXT_PUBLIC_GOOGLE_AI_API_KEY`) gömülür ve repoya asla girmez
+- Kurulum: `.env.example` dosyasını `.env.local` olarak kopyalayıp `GOOGLE_AI_API_KEY` değerini kendi anahtarınızla doldurun (`.env.local` gitignore'dadır, commit edilmez)
+- Model yoğunluğunda (503) otomatik yeniden deneme + yedek model; limit (429) ve geçersiz anahtar için anlaşılır Türkçe mesajlar
+
+---
+
 ## 🧰 Teknoloji Stacki
 
 | Katman | Teknoloji |
@@ -144,8 +157,9 @@ Değerler resmî Monad dokümanlarından doğrulandı: <https://docs.monad.xyz/d
 | Stil | Tailwind CSS v4, shadcn/ui |
 | Grafikler | Recharts |
 | Wallet | Wagmi 3, Viem 2 (injected connector, Monad Testnet) |
+| AI | Google Gemini 2.5 Flash (sunucu tarafı route) |
 | Validasyon | Zod + engine guard'ları |
-| Test | Vitest 5 (158 test) |
+| Test | Vitest 5 (167 test) |
 | İkonlar | Lucide React |
 
 ---
@@ -207,8 +221,9 @@ public/               Statik dosyalar (PWA manifesti, .nojekyll)
 
 Uygulama **GitHub Pages** üzerinden canlıda: **https://ware-mustafa.github.io/aegisflow-lite/**
 
-- Yayınlama dalı: `gh-pages` (statik export çıktısı)
+- Yayınlama: GitHub Actions (`.github/workflows/deploy-pages.yml`) — `main`e her push'ta statik export build alınır
 - Normal build değişmez; statik export yalnızca ortam değişkenleriyle açılır (`NEXT_STATIC_EXPORT=1`, `NEXT_BASE_PATH=/aegisflow-lite`)
+- `NEXT_PUBLIC_GOOGLE_AI_API_KEY` build anında GitHub Secrets'tan okunur; anahtar repoda/commit geçmişinde yer almaz
 - Yeniden yayınlama adımları [`PROJECT_STATUS.md`](PROJECT_STATUS.md) içindeki deployment notunda yer alır
 
 ---
@@ -217,7 +232,7 @@ Uygulama **GitHub Pages** üzerinden canlıda: **https://ware-mustafa.github.io/
 
 | Kontrol | Sonuç |
 | --- | --- |
-| `npm test` | ✅ **158 test** (7 dosya) |
+| `npm test` | ✅ **167 test** (9 dosya) |
 | `npm run lint` | ✅ 0 error, 0 warning |
 | `npm run build` | ✅ Başarılı; tüm rotalar statik (`○ Static`) |
 | Tarayıcı testleri | ✅ Chrome + CDP ile etkileşim, cüzdan (mock EIP-1193) ve URL senaryo akışları; 390 px ve 1440 px genişlikte taşma yok |

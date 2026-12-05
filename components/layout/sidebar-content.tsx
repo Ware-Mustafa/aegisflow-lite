@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   SlidersHorizontal,
+  Sparkles,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -47,6 +48,7 @@ const SECTIONS: NavSection[] = [
         icon: SlidersHorizontal,
       },
       { title: "İçgörüler", href: "/insights", icon: Lightbulb },
+      { title: "AI Analiz", href: "/ai", icon: Sparkles },
     ],
   },
 ];

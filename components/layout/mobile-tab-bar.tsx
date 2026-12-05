@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   Lightbulb,
   SlidersHorizontal,
+  Sparkles,
   Wallet,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const TABS: TabItem[] = [
   { title: "Simülatör", href: "/simulator", icon: Activity },
   { title: "Optimizer", href: "/optimizer", icon: SlidersHorizontal },
   { title: "İçgörüler", href: "/insights", icon: Lightbulb },
+  { title: "AI", href: "/ai", icon: Sparkles },
   { title: "Cüzdan", href: "/wallet", icon: Wallet },
 ];
 
@@ -39,7 +41,7 @@ export function MobileTabBar() {
       aria-label="Mobil gezinme"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/[0.08] bg-[#060b16]/92 pb-[env(safe-area-inset-bottom)] shadow-[0_-18px_45px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl lg:hidden"
     >
-      <div className="mx-auto grid max-w-xl grid-cols-5 gap-1 px-2 py-1.5">
+      <div className="mx-auto grid max-w-xl grid-cols-6 gap-1 px-2 py-1.5">
         {TABS.map((tab) => {
           const active = pathname === tab.href;
           const Icon = tab.icon;
@@ -81,7 +83,7 @@ export function MobileTabBar() {
                   />
                 ) : null}
               </span>
-              <span className="leading-none">{tab.title}</span>
+              <span className="max-w-full truncate leading-none">{tab.title}</span>
             </Link>
           );
         })}

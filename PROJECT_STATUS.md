@@ -341,6 +341,7 @@ Monad Testnet bilgileri resmî Monad geliştirici dokümanlarından doğrulandı
 - [x] **Zod form doğrulaması:** Optimizer girdileri `lib/scenarios/optimizer-form-schema.ts` ile parse ediliyor; mevcut Türkçe hata mesajları ve engine aralık kuralları aynen korundu.
 - [x] **Sağlamlık ekranları:** Özel 404 (`app/not-found.tsx`), hata sınırı (`app/error.tsx` — ham hata basılmaz, “Tekrar Dene”), yükleme iskeleti (`app/loading.tsx` + `PageSkeleton`) ve PWA manifesti (`public/manifest.webmanifest`) eklendi.
 - [x] **Meta / erişilebilirlik:** OpenGraph + Twitter meta verileri, “İçeriğe geç” atlama bağlantısı (`#main-content`) ve tema/viewport ayarları eklendi.
+- [x] **AI Risk Analizi menüsü:** `/ai` ekranı; fiyat şoku senaryosu ve optimizer parametrelerinden engine snapshot'ı üretilir, yorum Gemini (`gemini-2.5-flash`, 503'te yeniden deneme + yedek model) ile üretilir. Sunucu deployment'ında çağrı `POST /api/ai-insights` üzerinden yapılır ve anahtar yalnızca sunucu ortam değişkeninden okunur; statik (GitHub Pages) deployment'ta ise tarayıcı doğrudan çağırır ve anahtar build sırasında GitHub Secrets'tan (`NEXT_PUBLIC_GOOGLE_AI_API_KEY`) gömülür — anahtar repoya/asla commit'e girmez. Sayılar engine'den, yorum AI'dan gelir; 503/429 ve geçersiz anahtar için anlaşılır Türkçe hatalar gösterilir.
 
 ---
 
@@ -348,7 +349,7 @@ Monad Testnet bilgileri resmî Monad geliştirici dokümanlarından doğrulandı
 
 | Kontrol | Sonuç |
 | --- | --- |
-| `npm test` | ✅ **158 test geçti** (7 dosya) |
+| `npm test` | ✅ **167 test geçti** (9 dosya) |
 | `npm run build` | ✅ Başarılı (Next.js 16.5.0, Turbopack) |
 | TypeScript | ✅ Hatasız |
 | `npm run lint` | ✅ 0 error, 0 warning |
@@ -539,6 +540,7 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 | `app/optimizer/page.tsx` | Strateji Optimizer sayfası ve metadata |
 | `app/insights/page.tsx` | İçgörüler sayfası ve metadata |
 | `app/wallet/page.tsx` | Cüzdan sayfası ve metadata |
+| `app/ai/page.tsx` | AI Risk Analizi sayfası ve metadata |
 | `app/not-found.tsx` | Özel 404 sayfası |
 | `app/error.tsx` | İstemci hata sınırı ve tekrar deneme ekranı |
 | `app/loading.tsx` | Yükleme iskeleti (route geçişlerinde) |
@@ -569,6 +571,7 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 | `components/optimizer/strategy-card.tsx` | Strateji kartı, bütçe barı ve vurgulama |
 | `components/insights/insights-workspace.tsx` | Gerekçe, alternatif eleme ve risk özeti |
 | `components/wallet/wallet-workspace.tsx` | Cüzdan bağlantısı, ağ durumu, sözleşme durumu ve izin politikası |
+| `components/ai/ai-workspace.tsx` | AI senaryo girdileri, engine bağlamı ve Gemini analiz sonucu |
 | `components/wallet/wallet-header-status.tsx` | Header'da dinamik cüzdan/ağ rozeti |
 | `components/wallet/wallet-sidebar-card.tsx` | Sidebar'da bağlantı, ağ uyarısı ve hızlı bağlantı kontrolleri |
 | `components/ui/input.tsx` | Ortak sayı/metin input bileşeni |
@@ -603,6 +606,10 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 | `lib/scenarios/url-state.ts` | Simülatör/optimizer URL parametreleri: parse, senkron ve paylaşım URL'leri |
 | `lib/scenarios/optimizer-form-schema.ts` | Optimizer form girdileri için Zod şeması (aralık kuralları engine'de kalır) |
 | `lib/scenarios/scenarios.test.ts` | URL durumu ve form şeması testleri |
+| `lib/ai/schema.ts` | AI snapshot/analiz Zod şemaları |
+| `lib/ai/prompt.ts` | Engine verilerinden Gemini prompt üretimi |
+| `lib/ai/ai.test.ts` | AI şema ve prompt testleri |
+| `app/api/ai-insights/route.ts` | Sunucu tarafı Gemini proxy (anahtar yalnızca sunucuda) |
 | `lib/constants.ts` | Risk bantları, severity meta, renk sınıfları |
 | `lib/portfolio.ts` | Portföy tipleri, demo verisi, türetilmiş metrikler |
 | `lib/format.ts` | USD / yüzde / HF / kompakt grafik ekseni formatlayıcıları |
@@ -663,5 +670,5 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 - Tüm finansal değerler `lib/engine` ve `lib/optimizer` fonksiyonlarından türetilir; cüzdan katmanı (`lib/wallet`) hesaplara dahil değildir ve engine'den bağımsızdır.
 - Geçici CDP test harness'leri (Faz 4 + Faz 5 mock-wallet) ve ekran görüntüleri repoya dahil edilmemiştir.
 - Arayüz; mobil alt gezinme çubuğu, kompakt 2 sütunlu KPI/ağ ızgaraları, degrade kart ve buton stilleri, slider başlığı ve safe-area desteğiyle PC ve mobilde uyumlu ve taşmasız olacak şekilde iyileştirildi (390 px ve 1440 px ekran görüntülerinde doğrulandı).
-- **Canlı demo:** https://ware-mustafa.github.io/aegisflow-lite/ (GitHub Pages, `gh-pages` dalı). Statik export `next.config.ts` içinde yalnızca `NEXT_STATIC_EXPORT=1` ve `NEXT_BASE_PATH=/aegisflow-lite` ayarlandığında etkinleşir; varsayılan Node/Vercel build'i değişmez.
-- **Yeniden yayınlama:** `NEXT_STATIC_EXPORT=1 NEXT_BASE_PATH=/aegisflow-lite npm run build` çalıştırılır, `out/` içeriği (`.nojekyll` dahil) `gh-pages` dalına commit/push edilir; Pages build'i otomatik güncellenir.
+- **Canlı demo:** https://ware-mustafa.github.io/aegisflow-lite/ (GitHub Pages, GitHub Actions ile yayınlanır). Statik export `next.config.ts` içinde yalnızca `NEXT_STATIC_EXPORT=1` ve `NEXT_BASE_PATH=/aegisflow-lite` ayarlandığında etkinleşir; varsayılan Node/Vercel build'i değişmez.
+- **Yeniden yayınlama:** `main` dalına push yapmak yeterlidir (`.github/workflows/deploy-pages.yml` otomatik build + deploy eder). Manuel statik build için: `NEXT_STATIC_EXPORT=1 NEXT_BASE_PATH=/aegisflow-lite npm run build`, `NEXT_PUBLIC_GOOGLE_AI_API_KEY` ortam değişkeni build anında tanımlı olmalıdır.
