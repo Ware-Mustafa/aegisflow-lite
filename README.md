@@ -97,13 +97,15 @@ flowchart LR
         OPT["Optimizer Engine<br/>lib/optimizer"]
     end
     subgraph ui["Arayüz"]
-        PAGES["Dashboard · Simülatör<br/>Optimizer · İçgörüler"]
+        PAGES["Dashboard · Simülatör<br/>Optimizer · İçgörüler · AI Analiz"]
     end
     WALLET["Wallet Katmanı<br/>lib/wallet (Viem + Wagmi)<br/>yalnızca bağlantı + ağ doğrulama"]
+    AI["Gemini (AI yorumu)<br/>lib/ai<br/>sayıları yalnızca yorumlar"]
     DEMO --> ENGINE
     LIVE -.-> ENGINE
     ENGINE --> OPT --> PAGES
     WALLET -.-> PAGES
+    PAGES -.-> AI
 ```
 
 Bugün sahte/test verisiyle çalışan sistem, yarın canlı veriye geçerken baştan yazılmayacak: engine arayüzü değişmeden veri kaynağı değiştirilebilir.
@@ -138,7 +140,14 @@ Değerler resmî Monad dokümanlarından doğrulandı: <https://docs.monad.xyz/d
 
 ## 🤖 AI Risk Analizi
 
-`/ai` ekranı, seçili fiyat şoku senaryosu ve optimizer parametreleriyle **motorun ürettiği sayıları** yapay zekâya yorumlatır — AI yeni sayı hesaplamaz, yalnızca verilen veriyi açıklar ve stratejileri karşılaştırır.
+`/ai` ekranı (menüde **“AI Analiz”**, mobil alt çubukta **“AI”**), seçili fiyat şoku senaryosu ve optimizer parametreleriyle **motorun ürettiği sayıları** yapay zekâya yorumlatır — AI yeni sayı hesaplamaz, yalnızca verilen veriyi açıklar ve stratejileri karşılaştırır.
+
+<p align="center">
+  <img src="docs/screenshots/desktop-ai.png" width="860" alt="AI Risk Analizi ekranı — Gemini yorumu ve strateji karşılaştırması">
+</p>
+<p align="center"><sub>AI Risk Analizi — senaryo etkisi, risk sürücüleri ve strateji karşılaştırması canlı Gemini yorumu ile · <a href="https://ware-mustafa.github.io/aegisflow-lite/ai">Canlıda dene</a></sub></p>
+
+AI analizi şunları üretir: başlık ve özet, risk sürücüleri, her strateji için hüküm + gerekçe (maliyet/HF ile), öneriler ve izlenecekler.
 
 - Model: **Gemini 2.5 Flash** (`GOOGLE_AI_MODEL` ile değiştirilebilir)
 - Sunucu deployment'ında çağrı `POST /api/ai-insights` üzerinden yapılır ve anahtar yalnızca sunucuda kalır
@@ -157,7 +166,7 @@ Değerler resmî Monad dokümanlarından doğrulandı: <https://docs.monad.xyz/d
 | Stil | Tailwind CSS v4, shadcn/ui |
 | Grafikler | Recharts |
 | Wallet | Wagmi 3, Viem 2 (injected connector, Monad Testnet) |
-| AI | Google Gemini 2.5 Flash (sunucu tarafı route) |
+| AI | Google Gemini 2.5 Flash (tarayıcı + sunucu route) |
 | Validasyon | Zod + engine guard'ları |
 | Test | Vitest 5 (167 test) |
 | İkonlar | Lucide React |
@@ -194,7 +203,8 @@ Uygulama [http://localhost:3000](http://localhost:3000) adresinde açılır.
 ## 📁 Proje Yapısı
 
 ```text
-app/                  Rotalar: dashboard, simulator, optimizer, insights, wallet
+app/                  Rotalar: dashboard, simulator, optimizer, insights, ai, wallet
+  api/ai-insights/    Sunucu tarafı Gemini route'u (yerel/Vercel)
   not-found.tsx       Özel 404
   error.tsx           Hata sınırı
 components/
@@ -202,6 +212,7 @@ components/
   simulator/          Slider, senaryo metrikleri ve grafikler
   optimizer/          Form, öneri paneli ve strateji kartları
   insights/           Karar gerekçesi ve eleme açıklamaları
+  ai/                 AI senaryo girdileri ve Gemini analiz sonucu
   wallet/             Cüzdan bağlantısı, ağ durumu, sözleşme durumu
   layout/             Sidebar, header, mobil gezinme, PageShell
   shared/             Paylaşılabilir senaryo butonu
@@ -210,6 +221,7 @@ lib/
   engine/             Saf risk hesaplama motoru + testler
   optimizer/          Strateji optimizasyon motoru + testler
   scenarios/          URL senaryo durumu + Zod form şeması
+  ai/                 Gemini istemcisi, prompt ve şemalar
   wallet/             Monad chain tanımı, Wagmi config, hata eşleme
 docs/screenshots/     README ekran görüntüleri
 public/               Statik dosyalar (PWA manifesti, .nojekyll)
