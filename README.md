@@ -1,4 +1,4 @@
-# 🛡️ AegisFlow Lite
+# 🛡️ AegisFlow Lite #
 
 **DeFi Risk Intelligence — Hackathon MVP**
 
