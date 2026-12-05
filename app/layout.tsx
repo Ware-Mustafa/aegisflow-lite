@@ -30,6 +30,7 @@ export const metadata: Metadata = {
   description:
     "DeFi pozisyonunuzun teminat, borç ve likidasyon riskini analiz edin. Fiyat şoklarını simüle edin, en uygun koruma stratejisini keşfedin.",
   applicationName: "AegisFlow Lite",
+  manifest: "/manifest.webmanifest",
   keywords: ["DeFi", "risk yönetimi", "health factor", "likidasyon", "Monad"],
   openGraph: {
     type: "website",

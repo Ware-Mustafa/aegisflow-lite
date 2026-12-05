@@ -14,6 +14,10 @@ Teminat, borç ve likidasyon riskinizi tek kokpitte analiz edin; ETH fiyat şokl
   <img src="https://img.shields.io/badge/tests-158_passing-brightgreen" alt="158 tests passing">
 </p>
 
+<p align="center">
+  <strong>🌐 Canlı Demo: <a href="https://ware-mustafa.github.io/aegisflow-lite/">ware-mustafa.github.io/aegisflow-lite</a></strong>
+</p>
+
 <table>
   <tr>
     <td align="center"><img src="docs/screenshots/desktop-dashboard.png" width="640" alt="AegisFlow Lite dashboard — masaüstü görünümü"></td>
@@ -26,6 +30,7 @@ Teminat, borç ve likidasyon riskinizi tek kokpitte analiz edin; ETH fiyat şokl
 </table>
 
 > **Durum:** Faz 5 tamamlandı — risk motoru ekrana bağlı, Monad Testnet cüzdan bağlantı hazırlığı hazır.
+> **Canlı demo:** https://ware-mustafa.github.io/aegisflow-lite/ (GitHub Pages)
 > Canlı zincir verisi kullanılmıyor; akıllı sözleşme henüz deploy edilmedi (aşağıya bakın).
 
 ---
@@ -176,7 +181,6 @@ Uygulama [http://localhost:3000](http://localhost:3000) adresinde açılır.
 
 ```text
 app/                  Rotalar: dashboard, simulator, optimizer, insights, wallet
-  manifest.ts         PWA manifesti
   not-found.tsx       Özel 404
   error.tsx           Hata sınırı
 components/
@@ -194,7 +198,18 @@ lib/
   scenarios/          URL senaryo durumu + Zod form şeması
   wallet/             Monad chain tanımı, Wagmi config, hata eşleme
 docs/screenshots/     README ekran görüntüleri
+public/               Statik dosyalar (PWA manifesti, .nojekyll)
 ```
+
+---
+
+## 🌐 Canlı Demo / Deployment
+
+Uygulama **GitHub Pages** üzerinden canlıda: **https://ware-mustafa.github.io/aegisflow-lite/**
+
+- Yayınlama dalı: `gh-pages` (statik export çıktısı)
+- Normal build değişmez; statik export yalnızca ortam değişkenleriyle açılır (`NEXT_STATIC_EXPORT=1`, `NEXT_BASE_PATH=/aegisflow-lite`)
+- Yeniden yayınlama adımları [`PROJECT_STATUS.md`](PROJECT_STATUS.md) içindeki deployment notunda yer alır
 
 ---
 

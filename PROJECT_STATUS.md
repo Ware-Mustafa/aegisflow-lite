@@ -339,7 +339,7 @@ Monad Testnet bilgileri resmî Monad geliştirici dokümanlarından doğrulandı
 - [x] **Senaryo kalıcılığı (URL):** Simülatör `?drop=` ve optimizer `?hf=&budget=&maxDebt=&tx=` parametreleriyle açılabiliyor; değişiklikler URL'e debounce ile senkronleniyor, varsayılan senaryoda parametreler gizleniyor. Saf yardımcılar `lib/scenarios/url-state.ts` altında ve birim testleriyle korunuyor. Sayfalar `Suspense` sınırı içinde `useSearchParams` kullanıyor; statik prerender korunuyor.
 - [x] **Bağlantıyı kopyala:** Simülatör ve optimizer başlıklarında güncel senaryoyu paylaşılabilir URL olarak kopyalayan buton (`components/shared/share-link-button.tsx`).
 - [x] **Zod form doğrulaması:** Optimizer girdileri `lib/scenarios/optimizer-form-schema.ts` ile parse ediliyor; mevcut Türkçe hata mesajları ve engine aralık kuralları aynen korundu.
-- [x] **Sağlamlık ekranları:** Özel 404 (`app/not-found.tsx`), hata sınırı (`app/error.tsx` — ham hata basılmaz, “Tekrar Dene”), yükleme iskeleti (`app/loading.tsx` + `PageSkeleton`) ve PWA manifesti (`app/manifest.ts`) eklendi.
+- [x] **Sağlamlık ekranları:** Özel 404 (`app/not-found.tsx`), hata sınırı (`app/error.tsx` — ham hata basılmaz, “Tekrar Dene”), yükleme iskeleti (`app/loading.tsx` + `PageSkeleton`) ve PWA manifesti (`public/manifest.webmanifest`) eklendi.
 - [x] **Meta / erişilebilirlik:** OpenGraph + Twitter meta verileri, “İçeriğe geç” atlama bağlantısı (`#main-content`) ve tema/viewport ayarları eklendi.
 
 ---
@@ -542,7 +542,7 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 | `app/not-found.tsx` | Özel 404 sayfası |
 | `app/error.tsx` | İstemci hata sınırı ve tekrar deneme ekranı |
 | `app/loading.tsx` | Yükleme iskeleti (route geçişlerinde) |
-| `app/manifest.ts` | PWA manifesti |
+| `public/manifest.webmanifest` | PWA manifesti |
 | `app/providers.tsx` | Wagmi + React Query provider'ları |
 | `components/layout/page-shell.tsx` | Sidebar + header + main + footer ortak kabuğu |
 | `components/layout/sidebar.tsx` | Masaüstü sabit sidebar |
@@ -663,3 +663,5 @@ $6,000 bütçe ve $50 işlem maliyetiyle borç geri ödeme toplam **$5,550** ile
 - Tüm finansal değerler `lib/engine` ve `lib/optimizer` fonksiyonlarından türetilir; cüzdan katmanı (`lib/wallet`) hesaplara dahil değildir ve engine'den bağımsızdır.
 - Geçici CDP test harness'leri (Faz 4 + Faz 5 mock-wallet) ve ekran görüntüleri repoya dahil edilmemiştir.
 - Arayüz; mobil alt gezinme çubuğu, kompakt 2 sütunlu KPI/ağ ızgaraları, degrade kart ve buton stilleri, slider başlığı ve safe-area desteğiyle PC ve mobilde uyumlu ve taşmasız olacak şekilde iyileştirildi (390 px ve 1440 px ekran görüntülerinde doğrulandı).
+- **Canlı demo:** https://ware-mustafa.github.io/aegisflow-lite/ (GitHub Pages, `gh-pages` dalı). Statik export `next.config.ts` içinde yalnızca `NEXT_STATIC_EXPORT=1` ve `NEXT_BASE_PATH=/aegisflow-lite` ayarlandığında etkinleşir; varsayılan Node/Vercel build'i değişmez.
+- **Yeniden yayınlama:** `NEXT_STATIC_EXPORT=1 NEXT_BASE_PATH=/aegisflow-lite npm run build` çalıştırılır, `out/` içeriği (`.nojekyll` dahil) `gh-pages` dalına commit/push edilir; Pages build'i otomatik güncellenir.
