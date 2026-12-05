@@ -1,0 +1,7 @@
+:HL["/aegisflow-lite/_next/static/chunks/13rya2g8z81jl.css","style"]
+:HL["/aegisflow-lite/_next/static/media/07a39a8a4660cc7c-s.p.0r6juujl39pe6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aegisflow-lite/_next/static/media/07c7676b89ed2778-s.p.2bn3s6zvc0dyp.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/aegisflow-lite/_next/static/media/ba63f6a0e436df8e-s.p.3-6t-g6q0vh0a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"insights","h":64,"c":"$Q2"}]]
+0:{"b":"VmoqnCYX_Lerh_V_xIUU8","t":{"t":{"s":"","h":20,"c":"$Q1"}}}
